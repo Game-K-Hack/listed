@@ -10,7 +10,7 @@ const read = (p) => readFileSync(join(ext, p), "utf8").replace(/\r\n/g, "\n").tr
 
 const manifest = JSON.parse(read("manifest.json"));
 const { js, matches } = manifest.content_scripts[0];
-const raw = "https://raw.githubusercontent.com/Game-K-Hack/linted/master/userscript/linted.user.js";
+const raw = "https://raw.githubusercontent.com/Game-K-Hack/listed/master/userscript/linted.user.js";
 
 const header = `// ==UserScript==
 // @name         Linted
@@ -19,9 +19,9 @@ const header = `// ==UserScript==
 // @description  ${manifest.description}
 // @author       ${manifest.author}
 ${matches.map((m) => `// @match        ${m}`).join("\n")}
-// @icon         https://raw.githubusercontent.com/Game-K-Hack/linted/master/icon.png
-// @homepageURL  https://github.com/Game-K-Hack/linted
-// @supportURL   https://github.com/Game-K-Hack/linted/issues
+// @icon         https://raw.githubusercontent.com/Game-K-Hack/listed/master/icon.png
+// @homepageURL  https://github.com/Game-K-Hack/listed
+// @supportURL   https://github.com/Game-K-Hack/listed/issues
 // @downloadURL  ${raw}
 // @updateURL    ${raw}
 // @run-at       document-idle

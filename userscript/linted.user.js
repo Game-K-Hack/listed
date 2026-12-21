@@ -6,11 +6,11 @@
 // @author       Harlock
 // @match        https://www.vinted.fr/catalog*
 // @match        https://www.vinted.fr/brand/*
-// @icon         https://raw.githubusercontent.com/Game-K-Hack/linted/master/icon.png
-// @homepageURL  https://github.com/Game-K-Hack/linted
-// @supportURL   https://github.com/Game-K-Hack/linted/issues
-// @downloadURL  https://raw.githubusercontent.com/Game-K-Hack/linted/master/userscript/linted.user.js
-// @updateURL    https://raw.githubusercontent.com/Game-K-Hack/linted/master/userscript/linted.user.js
+// @icon         https://raw.githubusercontent.com/Game-K-Hack/listed/master/icon.png
+// @homepageURL  https://github.com/Game-K-Hack/listed
+// @supportURL   https://github.com/Game-K-Hack/listed/issues
+// @downloadURL  https://raw.githubusercontent.com/Game-K-Hack/listed/master/userscript/linted.user.js
+// @updateURL    https://raw.githubusercontent.com/Game-K-Hack/listed/master/userscript/linted.user.js
 // @run-at       document-idle
 // @grant        none
 // @license      MIT
