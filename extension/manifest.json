@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Linted",
   "version": "1.0.0",
-  "description": "Vue liste détaillée, surlignage des mots de recherche et chargement des pages voisines pour Vinted.",
+  "description": "Vue liste détaillée, surlignage des mots de recherche pour Vinted.",
   "author": "Harlock",
   "icons": {
     "32": "icons/icon-32.png",

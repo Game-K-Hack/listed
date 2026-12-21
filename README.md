@@ -64,9 +64,3 @@ Pense à relancer cette commande, et à monter `version` dans [`manifest.json`](
 ## Avertissement
 
 Projet personnel et indépendant, **non affilié à Vinted**. Il ne modifie que l'affichage côté navigateur. Le nom et la marque Vinted appartiennent à leurs propriétaires.
-
----
-
-<div align="center">
-Fait par <b>Harlock</b>
-</div>
