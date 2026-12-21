@@ -4,7 +4,8 @@
   const BTN_ID = "vinted-highlighter-btn";
   const MARK_CLASS = "vinted-hl";
   const STORE_KEY = "vintedHighlight";
-  const SKIP = `script, style, svg, button, input, textarea, [hidden], mark.${MARK_CLASS}`;
+  // Les infos techniques de la ligne (ID, source, score) ne font pas partie de la recherche
+  const SKIP = `script, style, svg, button, input, textarea, [hidden], .vinted-row__footer, mark.${MARK_CLASS}`;
 
   const ICON = L.svg(
     28,
@@ -24,13 +25,24 @@
   // Normalisation qui conserve la longueur : minuscules, sans accents
   const fold = (s) => [...s.normalize("NFC")].map((c) => c.normalize("NFD")[0].toLowerCase()[0]).join("");
 
+  // Un nombre cherché ne doit pas être un morceau d'un autre nombre
+  // (« 90 » dans « 24,90 », « 11290917094 » ou « 1.90 »).
+  const isDigit = (c) => c >= "0" && c <= "9";
+  const joinsNumber = (hay, edge, step) => {
+    const c = hay[edge];
+    return isDigit(c) || ((c === "," || c === ".") && isDigit(hay[edge + step]));
+  };
+  const isStandalone = (hay, s, e) => !joinsNumber(hay, s - 1, -1) && !joinsNumber(hay, e, 1);
+
   // Intervalles [début, fin[ des occurrences de tous les mots, fusionnés
   const findRanges = (text, needles) => {
     const hay = fold(text);
     const ranges = [];
     for (const needle of needles) {
+      const numeric = /^\d+$/.test(needle);
       for (let i = hay.indexOf(needle); i !== -1; i = hay.indexOf(needle, i + 1)) {
-        ranges.push([i, i + needle.length]);
+        const end = i + needle.length;
+        if (!numeric || isStandalone(hay, i, end)) ranges.push([i, end]);
       }
     }
     ranges.sort((a, b) => a[0] - b[0]);
@@ -114,5 +126,5 @@
 
   const update = () => (active ? applyHighlights() : clearHighlights());
 
-  L.highlight = { BTN_ID, MARK_CLASS, ensureButton, update, isActive: () => active };
+  L.highlight = { BTN_ID, MARK_CLASS, ensureButton, update, findRanges, fold, isActive: () => active };
 })();
