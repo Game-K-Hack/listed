@@ -14,6 +14,10 @@
 
 **Listed** remplace la grille de résultats de [vinted.fr](https://www.vinted.fr) par une liste lisible : grande photo, marque, titre, prix, frais de protection, vendeur, score de recherche… sans quitter la page et sans toucher à ton compte.
 
+<p align="center">
+  <img src="docs/presentation.jpeg" alt="Présentation" width="900">
+</p>
+
 ## Fonctionnalités
 
 | | |
@@ -25,26 +29,6 @@
 | **Navigation sans rechargement** | Suit les changements de page et de recherche sans rechargement. |
 
 L'extension est active sur les pages `vinted.fr/catalog…` et `vinted.fr/brand/…`.
-
-## Aperçu
-
-La grille de Vinted (à gauche) devient une liste détaillée (à droite), avec un bouton pour basculer de l'une à l'autre.
-
-<p align="center">
-  <img src="docs/comparison.jpg" alt="Grille de Vinted à gauche, vue liste de Listed à droite" width="900">
-</p>
-
-Les mots de la recherche peuvent être surlignés dans les titres et les descriptions :
-
-<p align="center">
-  <img src="docs/highlight.png" alt="Vue liste avec les mots de la recherche surlignés" width="900">
-</p>
-
-Chaque ligne regroupe l'essentiel d'un article : marque, état, taille, vendeur, prix, total frais inclus et frais de protection.
-
-<p align="center">
-  <img src="docs/row.png" alt="Gros plan sur une ligne de la vue liste" width="900">
-</p>
 
 ## Installation
 
