@@ -14,6 +14,18 @@
 
 **Listed** remplace la grille de résultats de [vinted.fr](https://www.vinted.fr) par une liste lisible : grande photo, marque, titre, prix, frais de protection, vendeur, score de recherche… sans quitter la page et sans toucher à ton compte.
 
+## Fonctionnalités
+
+| | |
+|---|---|
+| **Vue liste** | Une ligne par article avec photo en grand, marque, état/taille, prix, total « frais inclus », pastilles *PRO* et *Boosté*, nombre de favoris. |
+| **Bascule liste / grille** | Un bouton dans la barre des résultats. Le choix est mémorisé pour l'onglet. |
+| **Surlignage de la recherche** | Les mots de ta recherche sont surlignés dans les résultats, sans tenir compte des accents ni de la casse. |
+| **Pages voisines préchargées** | Les pages précédente et suivante sont lues en arrière-plan, avec une pause entre les requêtes et sans rien refaire si elles sont déjà en mémoire. |
+| **Navigation sans rechargement** | Suit les changements de page et de recherche sans rechargement. |
+
+L'extension est active sur les pages `vinted.fr/catalog…` et `vinted.fr/brand/…`.
+
 ## Aperçu
 
 La grille de Vinted (à gauche) devient une liste détaillée (à droite), avec un bouton pour basculer de l'une à l'autre.
@@ -33,18 +45,6 @@ Chaque ligne regroupe l'essentiel d'un article : marque, état, taille, vendeur,
 <p align="center">
   <img src="docs/row.png" alt="Gros plan sur une ligne de la vue liste" width="900">
 </p>
-
-## Fonctionnalités
-
-| | |
-|---|---|
-| **Vue liste** | Une ligne par article avec photo en grand, marque, état/taille, prix, total « frais inclus », pastilles *PRO* et *Boosté*, nombre de favoris. |
-| **Bascule liste / grille** | Un bouton dans la barre des résultats. Le choix est mémorisé pour l'onglet. |
-| **Surlignage de la recherche** | Les mots de ta recherche sont surlignés dans les résultats, sans tenir compte des accents ni de la casse. |
-| **Pages voisines préchargées** | Les pages précédente et suivante sont lues en arrière-plan, avec une pause entre les requêtes et sans rien refaire si elles sont déjà en mémoire. |
-| **Navigation sans rechargement** | Suit les changements de page et de recherche sans rechargement. |
-
-L'extension est active sur les pages `vinted.fr/catalog…` et `vinted.fr/brand/…`.
 
 ## Installation
 

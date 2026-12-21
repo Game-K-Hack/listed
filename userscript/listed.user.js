@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Listed
 // @namespace    https://github.com/Game-K-Hack/listed
-// @version      1.0.1
+// @version      1.0.2
 // @description  Vue liste détaillée, surlignage des mots de recherche pour Vinted.
 // @author       Harlock
 // @match        https://www.vinted.fr/catalog*
