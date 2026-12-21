@@ -2,7 +2,7 @@
 // @name         Linted
 // @namespace    https://github.com/Game-K-Hack/linted
 // @version      1.0.0
-// @description  Vue liste détaillée, surlignage des mots de recherche et chargement des pages voisines pour Vinted.
+// @description  Vue liste détaillée, surlignage des mots de recherche pour Vinted.
 // @author       Harlock
 // @match        https://www.vinted.fr/catalog*
 // @match        https://www.vinted.fr/brand/*
