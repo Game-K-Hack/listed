@@ -28,10 +28,31 @@ L'extension est active sur les pages `vinted.fr/catalog…` et `vinted.fr/brand/
 
 ## Installation
 
+### Extension Firefox (recommandé)
+
 Linted est signé par Mozilla : l'installation se fait en un clic, sans manipulation.
 
 - **[Installer depuis addons.mozilla.org](https://addons.mozilla.org/fr/firefox/addon/linted/)** (mises à jour automatiques)
 - **[Télécharger le dernier XPI](https://github.com/Game-K-Hack/linted/releases/latest/download/linted.xpi)** : ouvre le lien dans Firefox et accepte l'installation.
+
+### Userscript (Tampermonkey, Violentmonkey, Greasemonkey)
+
+Même fonctionnalités, pour les autres navigateurs ou si tu préfères un gestionnaire de scripts.
+
+1. Installe [Tampermonkey](https://www.tampermonkey.net/) ou [Violentmonkey](https://violentmonkey.github.io/).
+2. **[Clique ici pour installer le script](https://raw.githubusercontent.com/Game-K-Hack/linted/master/userscript/linted.user.js)** : le gestionnaire propose l'installation, et le script se met ensuite à jour tout seul.
+
+N'active pas l'extension et le userscript en même temps : les deux modifieraient la page.
+
+## Développement
+
+Le code source est dans [`extension/`](extension/). Le userscript est **généré** à partir de ces mêmes fichiers, il ne faut donc pas le modifier à la main :
+
+```bash
+node scripts/build-userscript.mjs
+```
+
+Pense à relancer cette commande, et à monter `version` dans [`manifest.json`](extension/manifest.json), avant chaque publication.
 
 ## Confidentialité
 

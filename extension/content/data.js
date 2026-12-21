@@ -67,12 +67,13 @@
     return t;
   };
 
-  // Le script de contenu est isolé de la page : self.__next_f n'est visible que via
-  // wrappedJSObject (Firefox). Lecture par index pour rester sur des valeurs primitives.
+  // Extension : le script de contenu est isolé de la page, self.__next_f n'est visible que
+  // via wrappedJSObject (Firefox). Userscript : il est directement sur window.
+  // Lecture par index pour rester sur des valeurs primitives.
   const readFlightArray = () => {
     let t = "";
     try {
-      const arr = window.wrappedJSObject?.__next_f;
+      const arr = (window.wrappedJSObject ?? window).__next_f;
       for (let i = 0; arr && i < arr.length; i++) {
         const c = arr[i];
         if (c && c[0] === 1) t += c[1];
