@@ -1,0 +1,52 @@
+/* ---------- Basculement liste / grille ---------- */
+html[data-vinted-view="list"] [data-vinted-list-container="1"] { display: flex !important; flex-direction: column !important; gap: 12px !important; grid-template-columns: none !important; }
+html[data-vinted-view="list"] [data-vinted-list-container="1"] > [data-vinted-row-id] { width: 100% !important; max-width: 100% !important; flex: 0 0 auto !important; }
+html[data-vinted-view="list"] [data-vinted-done] { display: none !important; }
+html:not([data-vinted-view="list"]) [data-vinted-row-id] { display: none !important; }
+
+/* ---------- Ligne ---------- */
+.vinted-row { display: flex; align-items: stretch; gap: 18px; padding: 12px; width: 100%; box-sizing: border-box; background: #fff; border: 1px solid #e1e6e6; border-radius: 12px; color: #15191a; font-family: system-ui, -apple-system, sans-serif; text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.vinted-row:hover { border-color: #007782; box-shadow: 0 4px 16px rgba(0, 119, 130, .10); text-decoration: none; }
+
+.vinted-row__media { flex-shrink: 0; height: 250px; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden; }
+.vinted-row__img { height: 250px; width: auto; display: block; object-fit: contain; }
+
+.vinted-row__body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 4px 0; }
+.vinted-row__header { display: flex; flex-direction: column; gap: 6px; }
+.vinted-row__brand { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: #007782; text-transform: uppercase; letter-spacing: .02em; }
+.vinted-row__title { font-size: 17px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vinted-row__subtitle { font-size: 14px; color: #4d5657; }
+.vinted-row__desc { font-size: 13px; line-height: 1.4; color: #6b7475; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.vinted-row__tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.vinted-row__chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: #edf2f2; font-size: 12px; }
+.vinted-row__chip--pro { background: #e0f2f3; color: #004654; font-weight: 600; }
+.vinted-row__chip--boost { background: #fff3d6; color: #7a5200; font-weight: 600; }
+
+.vinted-row__footer { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 8px; border-top: 1px solid #eef1f1; font-size: 12px; color: #6b7475; }
+.vinted-row__meta-item { display: inline-flex; align-items: center; gap: 4px; }
+
+.vinted-row__aside { flex: 0 0 210px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding: 4px 0 4px 16px; border-left: 1px solid #eef1f1; text-align: right; }
+.vinted-row__like { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid #d0d7d7; background: #fff; color: #4d5657; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s ease; }
+.vinted-row__like:hover { border-color: #d93025; color: #d93025; }
+.vinted-row__like.is-active { border-color: #d93025; background: #fdecec; color: #d93025; }
+
+.vinted-row__pricing { display: flex; flex-direction: column; gap: 3px; }
+.vinted-row__price { font-size: 22px; font-weight: 700; line-height: 1.1; color: #007782; }
+.vinted-row__total { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 13px; font-weight: 600; }
+.vinted-row__fee { font-size: 12px; color: #6b7475; }
+
+.vinted-row__cta { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; background: #007782; color: #fff; font-size: 13px; font-weight: 600; }
+.vinted-row:hover .vinted-row__cta { background: #005f68; }
+
+/* ---------- Ajustements du site ---------- */
+.web_ui__Card__card.web_ui__Card__overflowAuto { margin-top: 12px; width: 100%; padding: 7px; margin-left: -8px; }
+.web_ui__Pagination__item.web_ui__Pagination__is-active, .web_ui__Pagination__item:focus-within, .web_ui__Pagination__next.web_ui__Pagination__is-active, .web_ui__Pagination__next:focus-within, .web_ui__Pagination__option-item.web_ui__Pagination__is-active, .web_ui__Pagination__option-item:focus-within, .web_ui__Pagination__prev.web_ui__Pagination__is-active, .web_ui__Pagination__prev:focus-within { border-radius: 8px; background-color: rgba(var(--greyscale-level-1), .05); }
+.web_ui__Pagination__item:hover, .web_ui__Pagination__next:hover, .web_ui__Pagination__option-item:hover, .web_ui__Pagination__prev:hover { background-color: rgba(var(--greyscale-level-1), .08); border-radius: 8px; }
+
+/* ---------- Boutons de la barre (surligneur + vue) ---------- */
+#vinted-highlighter-btn, #vinted-view-toggle-btn { display: inline-flex; align-items: center; justify-content: center; margin-right: 8px; padding: 4px; border: 0; border-radius: 8px; background: transparent; color: #6b7475; cursor: pointer; transition: background .15s ease, color .15s ease; }
+#vinted-highlighter-btn { margin-left: auto; }
+#vinted-highlighter-btn:hover, #vinted-view-toggle-btn:hover { background: #edf2f2; color: #15191a; }
+#vinted-highlighter-btn[aria-pressed="true"] { background: #fff3a8; color: #15191a; }
+mark.vinted-hl { background: #ffe94d; color: inherit; padding: 0 1px; border-radius: 3px; }

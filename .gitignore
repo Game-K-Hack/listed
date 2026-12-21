@@ -1,0 +1,13 @@
+# Ancien userscript Tampermonkey (brouillon)
+Untitled-*.js
+
+# Paquets générés et dépendances
+node_modules/
+web-ext-artifacts/
+*.xpi
+*.zip
+
+# Système / éditeur
+Thumbs.db
+.DS_Store
+.vscode/
