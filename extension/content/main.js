@@ -1,6 +1,6 @@
 // Point d'entrée : un seul observateur et un seul cycle de mise à jour pour tous les modules.
 (() => {
-  const L = globalThis.Linted;
+  const L = globalThis.Listed;
   const { row: ROW_ATTR } = L.ATTR;
   const OWN = `[${ROW_ATTR}], #${L.highlight.BTN_ID}, #${L.viewToggle.BTN_ID}, mark.${L.highlight.MARK_CLASS}`;
 

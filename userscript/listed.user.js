@@ -1,6 +1,6 @@
 // ==UserScript==
-// @name         Linted
-// @namespace    https://github.com/Game-K-Hack/linted
+// @name         Listed
+// @namespace    https://github.com/Game-K-Hack/listed
 // @version      1.0.0
 // @description  Vue liste détaillée, surlignage des mots de recherche pour Vinted.
 // @author       Harlock
@@ -9,8 +9,8 @@
 // @icon         https://raw.githubusercontent.com/Game-K-Hack/listed/master/icon.png
 // @homepageURL  https://github.com/Game-K-Hack/listed
 // @supportURL   https://github.com/Game-K-Hack/listed/issues
-// @downloadURL  https://raw.githubusercontent.com/Game-K-Hack/listed/master/userscript/linted.user.js
-// @updateURL    https://raw.githubusercontent.com/Game-K-Hack/listed/master/userscript/linted.user.js
+// @downloadURL  https://raw.githubusercontent.com/Game-K-Hack/listed/master/userscript/listed.user.js
+// @updateURL    https://raw.githubusercontent.com/Game-K-Hack/listed/master/userscript/listed.user.js
 // @run-at       document-idle
 // @grant        none
 // @license      MIT
@@ -19,18 +19,18 @@
 // Fichier généré par scripts/build-userscript.mjs — ne pas modifier à la main.
 (() => {
   "use strict";
-  if (globalThis.Linted) return; // déjà chargé
+  if (globalThis.Listed) return; // déjà chargé
 
   // ---------- Styles ----------
   const style = document.createElement("style");
-  style.id = "linted-style";
+  style.id = "listed-style";
   style.textContent = "/* ---------- Basculement liste / grille ---------- */\nhtml[data-vinted-view=\"list\"] [data-vinted-list-container=\"1\"] { display: flex !important; flex-direction: column !important; gap: 12px !important; grid-template-columns: none !important; }\nhtml[data-vinted-view=\"list\"] [data-vinted-list-container=\"1\"] > [data-vinted-row-id] { width: 100% !important; max-width: 100% !important; flex: 0 0 auto !important; }\nhtml[data-vinted-view=\"list\"] [data-vinted-done] { display: none !important; }\nhtml:not([data-vinted-view=\"list\"]) [data-vinted-row-id] { display: none !important; }\n\n/* ---------- Ligne ---------- */\n.vinted-row { display: flex; align-items: stretch; gap: 18px; padding: 12px; width: 100%; box-sizing: border-box; background: #fff; border: 1px solid #e1e6e6; border-radius: 12px; color: #15191a; font-family: system-ui, -apple-system, sans-serif; text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }\n.vinted-row:hover { border-color: #007782; box-shadow: 0 4px 16px rgba(0, 119, 130, .10); text-decoration: none; }\n\n.vinted-row__media { flex-shrink: 0; height: 250px; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden; }\n.vinted-row__img { height: 250px; width: auto; display: block; object-fit: contain; }\n\n.vinted-row__body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 4px 0; }\n.vinted-row__header { display: flex; flex-direction: column; gap: 6px; }\n.vinted-row__brand { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: #007782; text-transform: uppercase; letter-spacing: .02em; }\n.vinted-row__title { font-size: 17px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }\n.vinted-row__subtitle { font-size: 14px; color: #4d5657; }\n.vinted-row__desc { font-size: 13px; line-height: 1.4; color: #6b7475; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }\n\n.vinted-row__tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }\n.vinted-row__chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: #edf2f2; font-size: 12px; }\n.vinted-row__chip--pro { background: #e0f2f3; color: #004654; font-weight: 600; }\n.vinted-row__chip--boost { background: #fff3d6; color: #7a5200; font-weight: 600; }\n\n.vinted-row__footer { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 8px; border-top: 1px solid #eef1f1; font-size: 12px; color: #6b7475; }\n.vinted-row__meta-item { display: inline-flex; align-items: center; gap: 4px; }\n\n.vinted-row__aside { flex: 0 0 210px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding: 4px 0 4px 16px; border-left: 1px solid #eef1f1; text-align: right; }\n.vinted-row__like { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid #d0d7d7; background: #fff; color: #4d5657; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s ease; }\n.vinted-row__like:hover { border-color: #d93025; color: #d93025; }\n.vinted-row__like.is-active { border-color: #d93025; background: #fdecec; color: #d93025; }\n\n.vinted-row__pricing { display: flex; flex-direction: column; gap: 3px; }\n.vinted-row__price { font-size: 22px; font-weight: 700; line-height: 1.1; color: #007782; }\n.vinted-row__total { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 13px; font-weight: 600; }\n.vinted-row__fee { font-size: 12px; color: #6b7475; }\n\n.vinted-row__cta { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; background: #007782; color: #fff; font-size: 13px; font-weight: 600; }\n.vinted-row:hover .vinted-row__cta { background: #005f68; }\n\n/* ---------- Ajustements du site ---------- */\n.web_ui__Card__card.web_ui__Card__overflowAuto { margin-top: 12px; width: 100%; padding: 7px; margin-left: -8px; }\n.web_ui__Pagination__item.web_ui__Pagination__is-active, .web_ui__Pagination__item:focus-within, .web_ui__Pagination__next.web_ui__Pagination__is-active, .web_ui__Pagination__next:focus-within, .web_ui__Pagination__option-item.web_ui__Pagination__is-active, .web_ui__Pagination__option-item:focus-within, .web_ui__Pagination__prev.web_ui__Pagination__is-active, .web_ui__Pagination__prev:focus-within { border-radius: 8px; background-color: rgba(var(--greyscale-level-1), .05); }\n.web_ui__Pagination__item:hover, .web_ui__Pagination__next:hover, .web_ui__Pagination__option-item:hover, .web_ui__Pagination__prev:hover { background-color: rgba(var(--greyscale-level-1), .08); border-radius: 8px; }\n\n/* ---------- Boutons de la barre (surligneur + vue) ---------- */\n#vinted-highlighter-btn, #vinted-view-toggle-btn { display: inline-flex; align-items: center; justify-content: center; margin-right: 8px; padding: 4px; border: 0; border-radius: 8px; background: transparent; color: #6b7475; cursor: pointer; transition: background .15s ease, color .15s ease; }\n#vinted-highlighter-btn { margin-left: auto; }\n#vinted-highlighter-btn:hover, #vinted-view-toggle-btn:hover { background: #edf2f2; color: #15191a; }\n#vinted-highlighter-btn[aria-pressed=\"true\"] { background: #fff3a8; color: #15191a; }\nmark.vinted-hl { background: #ffe94d; color: inherit; padding: 0 1px; border-radius: 3px; }";
   document.head.appendChild(style);
 
   // ---------- content/core.js ----------
   // Espace de noms partagé entre les scripts de contenu + petits utilitaires.
   (() => {
-    const L = (globalThis.Linted = {});
+    const L = (globalThis.Listed = {});
 
     L.ATTR = {
       row: "data-vinted-row-id",
@@ -65,7 +65,7 @@
   // Extraction des articles depuis les données Next.js (self.__next_f) de la page
   // courante et des pages voisines (précédente / suivante).
   (() => {
-    const L = globalThis.Linted;
+    const L = globalThis.Listed;
     const DELAY = 800;
     const MARKER = '"productItem":{';
     const HEAD_RE = /\{"id":(\d+),$/;
@@ -194,7 +194,7 @@
       }
       if (page != null && !mem.pages.includes(page)) mem.pages.push(page);
       if (!L.session.set(memKey, JSON.stringify(mem))) {
-        console.warn("[Linted] sessionStorage plein : les données restent en mémoire mais ne survivront pas au F5");
+        console.warn("[Listed] sessionStorage plein : les données restent en mémoire mais ne survivront pas au F5");
       }
       return added;
     };
@@ -228,7 +228,7 @@
         const live = extractFromLivePage();
         if (live.length) {
           add(cur, live);
-          console.log(`[Linted] page ${cur}: ${live.length} articles (lus dans la page)`);
+          console.log(`[Listed] page ${cur}: ${live.length} articles (lus dans la page)`);
         }
         L.onData?.();
 
@@ -238,17 +238,17 @@
           url.searchParams.set("page", p);
           try {
             const r = await fetch(url, { credentials: "include" });
-            if (!r.ok) { console.warn(`[Linted] page ${p}: HTTP ${r.status}, non mémorisée`); continue; }
+            if (!r.ok) { console.warn(`[Listed] page ${p}: HTTP ${r.status}, non mémorisée`); continue; }
             const list = extractItems(pushesToText(await r.text()));
             add(p, list);
-            console.log(`[Linted] page ${p}: ${list.length} articles (requête)`);
+            console.log(`[Listed] page ${p}: ${list.length} articles (requête)`);
             L.onData?.();
           } catch (e) {
-            console.warn(`[Linted] page ${p}: échec de la requête`, e);
+            console.warn(`[Listed] page ${p}: échec de la requête`, e);
           }
           if (i < wanted.length - 1) await sleep(DELAY);
         }
-        console.log(`[Linted] ${items.size} articles en mémoire, pages : ${[...mem.pages].sort((a, b) => a - b).join(", ")}`);
+        console.log(`[Listed] ${items.size} articles en mémoire, pages : ${[...mem.pages].sort((a, b) => a - b).join(", ")}`);
       } finally {
         running = false;
       }
@@ -261,7 +261,7 @@
   // Vue liste : une ligne détaillée est insérée devant chaque carte du site (les cartes
   // d'origine sont seulement masquées, jamais modifiées).
   (() => {
-    const L = globalThis.Linted;
+    const L = globalThis.Listed;
     const { ATTR, escapeHtml: esc, svg } = L;
     const FULL_ROW = '[class*="--full-row"]';
     const CARD_SELECTOR = `[data-testid="grid-item"]:not(${FULL_ROW})`;
@@ -460,7 +460,7 @@
   // ---------- content/highlight.js ----------
   // Surlignage des mots de la recherche dans les lignes / cartes.
   (() => {
-    const L = globalThis.Linted;
+    const L = globalThis.Listed;
     const BTN_ID = "vinted-highlighter-btn";
     const MARK_CLASS = "vinted-hl";
     const STORE_KEY = "vintedHighlight";
@@ -580,7 +580,7 @@
   // ---------- content/view-toggle.js ----------
   // Bascule liste / grille.
   (() => {
-    const L = globalThis.Linted;
+    const L = globalThis.Listed;
     const BTN_ID = "vinted-view-toggle-btn";
     const STORE_KEY = "vintedViewMode";
     const root = document.documentElement;
@@ -641,7 +641,7 @@
   // ---------- content/main.js ----------
   // Point d'entrée : un seul observateur et un seul cycle de mise à jour pour tous les modules.
   (() => {
-    const L = globalThis.Linted;
+    const L = globalThis.Listed;
     const { row: ROW_ATTR } = L.ATTR;
     const OWN = `[${ROW_ATTR}], #${L.highlight.BTN_ID}, #${L.viewToggle.BTN_ID}, mark.${L.highlight.MARK_CLASS}`;
 

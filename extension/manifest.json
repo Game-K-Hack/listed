@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Linted",
+  "name": "Listed",
   "version": "1.0.0",
   "description": "Vue liste détaillée, surlignage des mots de recherche pour Vinted.",
   "author": "Harlock",

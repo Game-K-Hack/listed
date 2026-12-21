@@ -1,7 +1,7 @@
 // Vue liste : une ligne détaillée est insérée devant chaque carte du site (les cartes
 // d'origine sont seulement masquées, jamais modifiées).
 (() => {
-  const L = globalThis.Linted;
+  const L = globalThis.Listed;
   const { ATTR, escapeHtml: esc, svg } = L;
   const FULL_ROW = '[class*="--full-row"]';
   const CARD_SELECTOR = `[data-testid="grid-item"]:not(${FULL_ROW})`;

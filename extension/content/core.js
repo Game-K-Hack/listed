@@ -1,6 +1,6 @@
 // Espace de noms partagé entre les scripts de contenu + petits utilitaires.
 (() => {
-  const L = (globalThis.Linted = {});
+  const L = (globalThis.Listed = {});
 
   L.ATTR = {
     row: "data-vinted-row-id",

@@ -1,7 +1,7 @@
 // Extraction des articles depuis les données Next.js (self.__next_f) de la page
 // courante et des pages voisines (précédente / suivante).
 (() => {
-  const L = globalThis.Linted;
+  const L = globalThis.Listed;
   const DELAY = 800;
   const MARKER = '"productItem":{';
   const HEAD_RE = /\{"id":(\d+),$/;
@@ -130,7 +130,7 @@
     }
     if (page != null && !mem.pages.includes(page)) mem.pages.push(page);
     if (!L.session.set(memKey, JSON.stringify(mem))) {
-      console.warn("[Linted] sessionStorage plein : les données restent en mémoire mais ne survivront pas au F5");
+      console.warn("[Listed] sessionStorage plein : les données restent en mémoire mais ne survivront pas au F5");
     }
     return added;
   };
@@ -164,7 +164,7 @@
       const live = extractFromLivePage();
       if (live.length) {
         add(cur, live);
-        console.log(`[Linted] page ${cur}: ${live.length} articles (lus dans la page)`);
+        console.log(`[Listed] page ${cur}: ${live.length} articles (lus dans la page)`);
       }
       L.onData?.();
 
@@ -174,17 +174,17 @@
         url.searchParams.set("page", p);
         try {
           const r = await fetch(url, { credentials: "include" });
-          if (!r.ok) { console.warn(`[Linted] page ${p}: HTTP ${r.status}, non mémorisée`); continue; }
+          if (!r.ok) { console.warn(`[Listed] page ${p}: HTTP ${r.status}, non mémorisée`); continue; }
           const list = extractItems(pushesToText(await r.text()));
           add(p, list);
-          console.log(`[Linted] page ${p}: ${list.length} articles (requête)`);
+          console.log(`[Listed] page ${p}: ${list.length} articles (requête)`);
           L.onData?.();
         } catch (e) {
-          console.warn(`[Linted] page ${p}: échec de la requête`, e);
+          console.warn(`[Listed] page ${p}: échec de la requête`, e);
         }
         if (i < wanted.length - 1) await sleep(DELAY);
       }
-      console.log(`[Linted] ${items.size} articles en mémoire, pages : ${[...mem.pages].sort((a, b) => a - b).join(", ")}`);
+      console.log(`[Listed] ${items.size} articles en mémoire, pages : ${[...mem.pages].sort((a, b) => a - b).join(", ")}`);
     } finally {
       running = false;
     }

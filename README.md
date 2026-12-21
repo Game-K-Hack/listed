@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo.png" alt="Linted" width="360">
+<img src="logo.png" alt="Listed" width="360">
 
 ### Une vue liste détaillée pour Vinted, directement dans Firefox
 
@@ -12,7 +12,7 @@
 
 ---
 
-**Linted** remplace la grille de résultats de [vinted.fr](https://www.vinted.fr) par une liste lisible : grande photo, marque, titre, prix, frais de protection, vendeur, score de recherche… sans quitter la page et sans toucher à ton compte.
+**Listed** remplace la grille de résultats de [vinted.fr](https://www.vinted.fr) par une liste lisible : grande photo, marque, titre, prix, frais de protection, vendeur, score de recherche… sans quitter la page et sans toucher à ton compte.
 
 ## Fonctionnalités
 
@@ -30,17 +30,17 @@ L'extension est active sur les pages `vinted.fr/catalog…` et `vinted.fr/brand/
 
 ### Extension Firefox (recommandé)
 
-Linted est signé par Mozilla : l'installation se fait en un clic, sans manipulation.
+Listed est signé par Mozilla : l'installation se fait en un clic, sans manipulation.
 
-- **[Installer depuis addons.mozilla.org](https://addons.mozilla.org/fr/firefox/addon/linted/)** (mises à jour automatiques)
-- **[Télécharger le dernier XPI](https://github.com/Game-K-Hack/listed/releases/latest/download/linted.xpi)** : ouvre le lien dans Firefox et accepte l'installation.
+- **[Installer depuis addons.mozilla.org](https://addons.mozilla.org/fr/firefox/addon/listed/)** (mises à jour automatiques)
+- **[Télécharger le dernier XPI](https://github.com/Game-K-Hack/listed/releases/latest/download/listed.xpi)** : ouvre le lien dans Firefox et accepte l'installation.
 
 ### Userscript (Tampermonkey, Violentmonkey, Greasemonkey)
 
 Même fonctionnalités, pour les autres navigateurs ou si tu préfères un gestionnaire de scripts.
 
 1. Installe [Tampermonkey](https://www.tampermonkey.net/) ou [Violentmonkey](https://violentmonkey.github.io/).
-2. **[Clique ici pour installer le script](https://raw.githubusercontent.com/Game-K-Hack/listed/master/userscript/linted.user.js)** : le gestionnaire propose l'installation, et le script se met ensuite à jour tout seul.
+2. **[Clique ici pour installer le script](https://raw.githubusercontent.com/Game-K-Hack/listed/master/userscript/listed.user.js)** : le gestionnaire propose l'installation, et le script se met ensuite à jour tout seul.
 
 N'active pas l'extension et le userscript en même temps : les deux modifieraient la page.
 

@@ -1,6 +1,6 @@
 // Surlignage des mots de la recherche dans les lignes / cartes.
 (() => {
-  const L = globalThis.Linted;
+  const L = globalThis.Listed;
   const BTN_ID = "vinted-highlighter-btn";
   const MARK_CLASS = "vinted-hl";
   const STORE_KEY = "vintedHighlight";

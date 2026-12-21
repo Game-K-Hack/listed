@@ -1,6 +1,6 @@
 // Bascule liste / grille.
 (() => {
-  const L = globalThis.Linted;
+  const L = globalThis.Listed;
   const BTN_ID = "vinted-view-toggle-btn";
   const STORE_KEY = "vintedViewMode";
   const root = document.documentElement;
